@@ -1,0 +1,26 @@
+{{- /* The sidebar of a project's documentation: only that project's pages, sections folded
+       (native <details>, no JavaScript), the current section open, and the current page's
+       headings under its entry. */ -}}
+{{- $current := . -}}
+{{- $root := .FirstSection -}}
+<nav class="dl-nav" aria-label="{{ $root.Title }}: {{ i18n "docsNav" }}">
+  <a class="dl-nav__project{{ if eq $current $root }} is-active{{ end }}" href="{{ $root.RelPermalink }}"{{ if eq $current $root }} aria-current="page"{{ end }}>{{ $root.Params.navTitle | default $root.Title }}</a>
+  {{- if eq $current $root }}{{ partial "docs-headings.html" $current }}{{ end }}
+  {{- range $root.Pages.ByWeight }}
+    {{- if .IsSection }}
+      {{- $open := or (eq $current .) ($current.IsDescendant .) }}
+      <details class="dl-nav__section"{{ if $open }} open{{ end }}>
+        <summary>{{ .LinkTitle }}</summary>
+        <a href="{{ .RelPermalink }}"{{ if eq $current . }} class="is-active" aria-current="page"{{ end }}>{{ i18n "docsOverview" }}</a>
+        {{- if eq $current . }}{{ partial "docs-headings.html" $current }}{{ end }}
+        {{- range .Pages.ByWeight }}
+          <a href="{{ .RelPermalink }}"{{ if eq $current . }} class="is-active" aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+          {{- if eq $current . }}{{ partial "docs-headings.html" $current }}{{ end }}
+        {{- end }}
+      </details>
+    {{- else }}
+      <a href="{{ .RelPermalink }}"{{ if eq $current . }} class="is-active" aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{- if eq $current . }}{{ partial "docs-headings.html" $current }}{{ end }}
+    {{- end }}
+  {{- end }}
+</nav>

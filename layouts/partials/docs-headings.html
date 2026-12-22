@@ -1,0 +1,12 @@
+{{- /* The current page's h2 headings, as links under its entry in the sidebar. Fragments wraps
+       the headings in an empty root node when a page has no h1 (the docs pattern starts at h2):
+       such nodes are skipped and their children promoted, as in the theme's docs layout. */ -}}
+{{- $tops := slice -}}
+{{- range .Fragments.Headings -}}
+  {{- if .ID }}{{ $tops = $tops | append . }}{{ else }}{{ range .Headings }}{{ $tops = $tops | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- with $tops }}
+<div class="dl-nav__headings" aria-label="{{ i18n "docsOnThisPage" }}">
+  {{- range . }}<a href="#{{ .ID }}">{{ .Title | safeHTML }}</a>{{ end }}
+</div>
+{{- end -}}

@@ -1,0 +1,142 @@
+{{- /* DocketLab's home page. Replaces the theme's (a meetup front page: next event, organizers) with
+       the sections an organization of open-source projects needs, all from content/_index.md:
+       hero, stats, features (the mission), projects, audiences, the latest news, getInvolved.
+       Built from the theme's own classes and partials, so it follows the theme's look. */ -}}
+{{ define "main" }}
+{{- $posts := first 3 (where site.RegularPages "Section" "blog") -}}
+
+{{- with .Params.hero }}
+<section class="g-hero">
+  <div class="g-container g-hero__grid">
+    <div class="g-hero__content">
+      {{ with .status }}<a class="g-badge g-badge--warning dl-status dl-hero-status" href="{{ partial "rel-href.html" "/about/#project-status" }}" title="{{ i18n "wipBadgeHint" }}"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ . }}</a>{{ end }}
+      {{ with .eyebrow }}<span class="g-eyebrow">{{ . }}</span>{{ end }}
+      <h1>{{ .title | default site.Title | safeHTML }}</h1>
+      {{ with .lead }}<p class="g-hero__lead">{{ . }}</p>{{ end }}
+      {{ with .ctas }}
+        <div class="g-row">
+          {{ range . }}<a class="g-btn g-btn--lg g-btn--{{ .variant | default "primary" }}" href="{{ partial "rel-href.html" .url }}">{{ with .icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}{{ .label }}</a>{{ end }}
+        </div>
+      {{ end }}
+    </div>
+    {{ with .image }}<div class="g-hero__media"><img src="{{ partial "rel-src.html" .src }}" alt="{{ .alt }}"></div>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{- with .Params.stats }}
+<section class="g-bg-ink">
+  <div class="g-container g-stats">
+    {{ range . }}
+      <div class="g-stat"><div class="g-stat__n">{{ .value }}</div><div class="g-stat__l">{{ .label }}</div></div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}
+
+{{- with .Params.features }}
+<section class="g-bg-white g-section">
+  <div class="g-container">
+    {{ with $.Params.featuresHead }}
+      <div class="g-section-head">
+        {{ with .eyebrow }}<span class="g-eyebrow">{{ . }}</span>{{ end }}
+        <h2>{{ .title }}</h2>
+        {{ with .lead }}<p class="g-lead">{{ . }}</p>{{ end }}
+      </div>
+    {{ end }}
+    <div class="g-grid-3" style="margin-top:var(--space-5)">
+      {{ range . }}
+        <div class="g-card"><div class="g-card__body">
+          <span class="g-medallion"><i class="{{ .icon }}" aria-hidden="true"></i></span>
+          <h3 class="g-card__title">{{ .title }}</h3>
+          <p class="g-card__text">{{ .body }}</p>
+        </div></div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{- with .Params.projects }}
+<section class="g-bg-wash-soft g-section" id="projects">
+  <div class="g-container">
+    {{ with $.Params.projectsHead }}
+      <div class="g-section-head">
+        <span class="g-eyebrow">{{ .eyebrow | default (i18n "homeProjectsEyebrow") }}</span>
+        <h2>{{ .title }}</h2>
+        {{ with .lead }}<p class="g-lead">{{ . }}</p>{{ end }}
+      </div>
+    {{ end }}
+    <div class="dl-projects">
+      {{ range . }}
+      <article class="g-card dl-project"><div class="g-card__body">
+        <span class="dl-project__kicker">{{ .kicker }}</span>
+        {{ with .statusLabel }}<a class="g-badge g-badge--warning dl-status dl-project__status-badge" href="{{ partial "rel-href.html" "/about/#project-status" }}" title="{{ i18n "wipBadgeHint" }}"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ . }}</a>{{ end }}
+        <h3 class="g-card__title" style="font-size:var(--text-2xl);margin:0">{{ .title }}</h3>
+        <p class="g-card__text" style="margin:0">{{ .body }}</p>
+        {{ with .points }}<ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+        {{ with .status }}<p class="dl-project__status">{{ . | markdownify }}</p>{{ end }}
+        <div class="g-row">
+          <a class="g-btn g-btn--primary" href="{{ partial "rel-href.html" .url }}">{{ i18n "homeReadMore" }}</a>
+          {{ with .source }}<a class="g-btn g-btn--outline" href="{{ . }}"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ i18n "homeSource" }}</a>{{ end }}
+        </div>
+      </div></article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{- with .Params.audiences }}
+<section class="g-bg-white g-section">
+  <div class="g-container">
+    {{ with $.Params.audiencesHead }}
+      <div class="g-section-head">
+        <span class="g-eyebrow">{{ .eyebrow | default (i18n "homeAudiencesEyebrow") }}</span>
+        <h2>{{ .title }}</h2>
+        {{ with .lead }}<p class="g-lead">{{ . }}</p>{{ end }}
+      </div>
+    {{ end }}
+    <div class="dl-audiences">
+      {{ range . }}
+      <a class="dl-card" href="{{ partial "rel-href.html" .url }}" style="padding:1.4rem">
+        <span class="dl-card__icon"><i class="{{ .icon }}" aria-hidden="true"></i></span>
+        <span class="dl-card__title" style="font-size:var(--text-lg)">{{ .title }}</span>
+        <span class="dl-card__text" style="font-size:var(--text-base)">{{ .body }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{- with $posts }}
+<section class="g-bg-wash-soft g-section">
+  <div class="g-container">
+    <div class="g-row" style="justify-content:space-between;align-items:flex-end">
+      <div class="g-section-head">
+        <span class="g-eyebrow">{{ i18n "fromTheBlog" }}</span>
+        <h2>{{ i18n "latestFromCommunity" }}</h2>
+      </div>
+      <a class="g-btn g-btn--ghost" href="{{ "blog/" | relLangURL }}">{{ i18n "readTheBlog" }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="g-grid-3" style="margin-top:var(--space-4)">
+      {{ range . }}{{ partial "post-card.html" . }}{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{- with .Params.getInvolved }}
+<section class="g-bg-wash g-section">
+  <div class="g-container" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem">
+    <span class="g-eyebrow">{{ .eyebrow | default "Community" }}</span>
+    <h2 style="margin:0;max-width:40rem">{{ .title }}</h2>
+    {{ with .lead }}<p style="margin:0;color:var(--ink-700);max-width:38rem">{{ . }}</p>{{ end }}
+    <div class="g-row" style="justify-content:center">
+      {{ range .ctas }}<a class="g-btn g-btn--{{ .variant | default "primary" }}" href="{{ partial "rel-href.html" .url }}">{{ .label }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,8 @@
+{{- /* One link card, inside cards:
+       {{< card link="/anteria/sources/" title="Sources" icon="fa-solid fa-globe" subtitle="..." >}}
+       link: a site path (/anteria/...) or a URL. icon: a Font Awesome class (bundled with the theme). */ -}}
+<a class="dl-card" href="{{ partial "rel-href.html" (.Get "link") }}">
+  {{- with .Get "icon" }}<span class="dl-card__icon"><i class="{{ . }}" aria-hidden="true"></i></span>{{ end }}
+  <span class="dl-card__title">{{ .Get "title" }}</span>
+  {{- with .Get "subtitle" }}<span class="dl-card__text">{{ . | markdownify }}</span>{{ end }}
+</a>

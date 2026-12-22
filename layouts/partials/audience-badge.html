@@ -1,0 +1,9 @@
+{{- /* Who a page is written for, from its front matter (or its section's cascade):
+       audience = "everyone" (plain language) or "it" (technical). Nothing when unset. */ -}}
+{{- with .Params.audience -}}
+  {{- if eq . "everyone" -}}
+<span class="g-badge g-badge--soft dl-audience dl-audience--everyone" title="{{ i18n "audienceEveryoneHint" }}"><i class="fa-solid fa-user" aria-hidden="true"></i> {{ i18n "audienceEveryone" }}</span>
+  {{- else if eq . "it" -}}
+<span class="g-badge g-badge--soft dl-audience dl-audience--it" title="{{ i18n "audienceItHint" }}"><i class="fa-solid fa-server" aria-hidden="true"></i> {{ i18n "audienceIt" }}</span>
+  {{- end -}}
+{{- end -}}

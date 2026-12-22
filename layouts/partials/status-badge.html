@@ -1,0 +1,6 @@
+{{- /* A project's maturity, as a warning badge linking to the project status section: from the project's front page
+       (status = "..." in content/<project>/_index.md), for every page of its documentation. Nothing when unset.
+       Context: a page. */ -}}
+{{- with .FirstSection.Params.status -}}
+<a class="g-badge g-badge--warning dl-status" href="{{ "about/#project-status" | relLangURL }}" title="{{ i18n "wipBadgeHint" }}"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ . }}</a>
+{{- end -}}

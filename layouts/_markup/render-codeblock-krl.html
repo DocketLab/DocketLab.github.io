@@ -1,0 +1,53 @@
+{{- /*
+  Colours a ```krl code block: the rules language of kalends-rules-lang, which Hugo's highlighter
+  (Chroma) does not know. Done here, when the site is built: no JavaScript.
+
+  Each line is cut into tokens following the language's lexical rules (spec/language.md §4):
+  a string in double quotes (with \" and \\ inside), a comment from # to the end of the line,
+  a date, a number or version, the arrow, a word, spaces, or any other character. Every character
+  of the line belongs to exactly one token, so the line is written back unchanged, only coloured.
+
+  The markup and colours match the blocks Chroma writes with Hugo's default style (monokai), so
+  a rule looks like any other code on the site. Legal choices (end-of-month convention,
+  criticality, rolling, counting) get a colour of their own: the language makes them explicit,
+  and the page shows them.
+
+  The word lists are those of the editor grammars in kalends-rules-lang (editors/), whose tests
+  check them against the parser: keep this copy in step with them.
+*/ -}}
+{{- $keywords := slice
+  "after" "and" "author" "before" "calendar" "changelog" "citation" "closed" "closes" "closures"
+  "completed" "criticality" "date" "day" "days" "defaults" "depends" "done" "due" "effective"
+  "examples" "extendable" "format" "from" "given" "holidays" "if" "is" "jurisdictions" "later"
+  "licence" "month" "months" "no" "nominal" "not" "note" "on" "only" "open" "opens" "or" "pack"
+  "presumed" "profiles" "published" "receipt" "remind" "reminders" "responsible" "roll" "rule"
+  "skipped" "starts" "to" "unless" "until" "verification" "version" "weekend" "when" "whichever"
+  "year" "years"
+-}}
+{{- $choices := slice
+  "clamp" "overflow" "end of month" "fatal" "important" "routine" "forward" "backward" "working"
+  "attorney" "paralegal" "team member"
+  "monday" "tuesday" "wednesday" "thursday" "friday" "saturday" "sunday"
+-}}
+{{- $namers := slice "rule" "pack" "calendar" -}}
+{{- $token := `"(?:\\.|[^"\\])*"?|#.*|[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]+(?:\.[0-9]+)*|->|→|\bend of month\b|\bteam member\b|[A-Za-z_][A-Za-z0-9_.\-]*|\s+|.` -}}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-krl" data-lang="krl">
+{{- range $line := split .Inner "\n" -}}
+<span style="display:flex;"><span>
+{{- $prev := "" -}}
+{{- $prev2 := "" -}}
+{{- range $t := findRE $token $line -}}
+  {{- if hasPrefix $t "\"" -}}<span style="color:#e6db74">{{ $t }}</span>
+  {{- else if hasPrefix $t "#" -}}<span style="color:#75715e">{{ $t }}</span>
+  {{- else if or (eq $t "->") (eq $t "→") -}}<span style="color:#f92672">{{ $t }}</span>
+  {{- else if findRE `^[0-9]` $t -}}<span style="color:#ae81ff">{{ $t }}</span>
+  {{- else if or (in $choices $t) (and (eq $t "calendar") (findRE `^[0-9]+$` $prev)) -}}<span style="color:#fd971f">{{ $t }}</span>
+  {{- else if in $keywords $t -}}<span style="color:#66d9ef">{{ $t }}</span>
+  {{- else if and (or (in $namers $prev) (and (eq $prev "on") (eq $prev2 "depends"))) (findRE `^[A-Za-z]` $t) -}}<span style="color:#a6e22e">{{ $t }}</span>
+  {{- else -}}{{ $t }}
+  {{- end -}}
+  {{- if not (findRE `^\s+$` $t) }}{{ $prev2 = $prev }}{{ $prev = $t }}{{ end -}}
+{{- end -}}
+{{ "\n" }}</span></span>
+{{- end -}}
+</code></pre></div>

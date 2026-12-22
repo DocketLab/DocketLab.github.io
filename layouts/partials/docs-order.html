@@ -1,0 +1,11 @@
+{{- /* The pages of one project's documentation in reading order: the project's front page, then
+       each child by weight; a sub-section is followed by its own pages. Returns a slice of pages.
+       Usage: {{ $order := partial "docs-order.html" .FirstSection }} */ -}}
+{{- $order := slice . -}}
+{{- range .Pages.ByWeight -}}
+  {{- $order = $order | append . -}}
+  {{- if .IsSection -}}
+    {{- range .Pages.ByWeight }}{{ $order = $order | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $order -}}

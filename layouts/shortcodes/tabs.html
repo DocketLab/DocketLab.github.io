@@ -1,0 +1,18 @@
+{{- /* Tabs without JavaScript: one radio button per tab, the panel of the checked one shown (CSS in
+       assets/css/docketlab.css, up to 8 tabs). Same syntax as the former Lotus Docs site:
+         {{< tabs tabTotal="2" >}}
+         {{% tab tabName="One machine" %}} ... {{% /tab %}}
+         {{% tab tabName="Two machines" %}} ... {{% /tab %}}
+         {{< /tabs >}}
+       tabTotal is accepted and ignored: the tabs are counted. */ -}}
+{{- $panels := .Inner -}}
+{{- $group := printf "tabs-%d" .Ordinal -}}
+{{- $names := .Store.Get "tabNames" | default slice -}}
+{{- if gt (len $names) 8 }}{{ errorf "tabs: at most 8 tabs (%s)" .Position }}{{ end -}}
+<div class="dl-tabs" role="group">
+  {{- range $i, $name := $names }}
+  <input class="dl-tabs__radio" type="radio" name="{{ $group }}" id="{{ $group }}-{{ $i }}"{{ if eq $i 0 }} checked{{ end }}>
+  <label class="dl-tabs__label" for="{{ $group }}-{{ $i }}">{{ $name }}</label>
+  {{- end }}
+  {{ $panels }}
+</div>

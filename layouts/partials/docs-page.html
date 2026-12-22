@@ -1,0 +1,46 @@
+{{- /* One page of a project's documentation (layouts/docs/single.html and list.html). */ -}}
+{{- $root := .FirstSection -}}
+{{- $order := partial "docs-order.html" $root -}}
+{{- $index := -1 -}}
+{{- range $i, $p := $order }}{{ if eq $p $ }}{{ $index = $i }}{{ end }}{{ end -}}
+{{- $badge := print (partial "status-badge.html" .) (partial "audience-badge.html" .) -}}
+{{ partial "page-hero.html" (dict "eyebrow" ($root.Params.navTitle | default $root.Title) "title" .Title "lead" (.Params.lead | default .Description) "actions" $badge) }}
+<div class="g-container g-doc dl-doc">
+  {{ partial "docs-nav.html" . }}
+  <div class="g-doc__content">
+    {{- if ne . $root }}
+    <nav class="dl-crumbs" aria-label="{{ i18n "docsBreadcrumb" }}">
+      <a href="{{ $root.RelPermalink }}">{{ $root.Params.navTitle | default $root.Title }}</a>
+      {{- with .Parent }}{{ if and (ne . $root) (ne . $) }} <span aria-hidden="true">›</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </nav>
+    {{- end }}
+    <div class="g-prose">{{ .Content }}</div>
+
+    {{- /* A section's front page lists its pages, unless its text already does. */ -}}
+    {{- if and .IsSection (ne . $root) (not .Params.hideChildren) }}
+      {{- with .Pages.ByWeight }}
+      <h2 class="dl-children__title">{{ i18n "docsInThisSection" }}</h2>
+      <div class="dl-cards">
+        {{- range . }}
+        <a class="dl-card" href="{{ .RelPermalink }}">
+          <span class="dl-card__title">{{ .LinkTitle }}</span>
+          {{ with .Description }}<span class="dl-card__text">{{ . }}</span>{{ end }}
+        </a>
+        {{- end }}
+      </div>
+      {{- end }}
+    {{- end }}
+
+    <nav class="dl-pager" aria-label="{{ i18n "docsPrevious" }} / {{ i18n "docsNext" }}">
+      {{- if gt $index 0 }}{{ with index $order (sub $index 1) }}
+      <a class="dl-pager__prev" href="{{ .RelPermalink }}"><span>{{ i18n "docsPrevious" }}</span>{{ .LinkTitle }}</a>
+      {{- end }}{{ else }}<span></span>{{ end }}
+      {{- if and (ge $index 0) (lt (add $index 1) (len $order)) }}{{ with index $order (add $index 1) }}
+      <a class="dl-pager__next" href="{{ .RelPermalink }}"><span>{{ i18n "docsNext" }}</span>{{ .LinkTitle }}</a>
+      {{- end }}{{ end }}
+    </nav>
+    {{- with .File }}
+    <p class="dl-edit"><a href="{{ site.Params.siteRepo }}/edit/main/content/{{ .Path }}"><i class="fa-solid fa-pen" aria-hidden="true"></i> {{ i18n "docsSuggestChange" }}</a></p>
+    {{- end }}
+  </div>
+</div>

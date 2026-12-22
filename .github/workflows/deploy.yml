@@ -1,0 +1,56 @@
+# Build this site with Hugo and publish it to GitHub Pages.
+#
+# Written by scripts/setup.py. Deliberately parameterless: everything that
+# varies (your URL, and the subpath if you are on a project page) lives in
+# hugo.toml, so this file never needs editing and never needs secrets.
+#
+# One-time setup: repository Settings -> Pages -> Source: GitHub Actions.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a deploy mid-flight; let in-progress runs finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the theme may be a submodule, and .GitInfo/.Lastmod need history
+          submodules: recursive
+          fetch-depth: 0
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          # Pinned, like everything else DocketLab ships: raise it deliberately, after a local build
+          # with the same version (at least the theme's floor, min_version in its theme.toml).
+          hugo-version: "0.154.5"
+      - run: hugo --minify
+      # Every internal link and #anchor must resolve, and every image needs alt text.
+      - run: python3 tools/check-links.py public
+      - run: python3 themes/hugo-theme-popular/scripts/check-image-alt.py public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

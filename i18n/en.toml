@@ -1,0 +1,50 @@
+# DocketLab's own interface strings. Hugo merges this file with the theme's i18n/en.toml; a key
+# defined here wins over the theme's.
+
+# --- documentation pages (layouts/docs/, layouts/partials/docs-*.html)
+[docsNav]
+other = "Documentation"
+[docsOverview]
+other = "Overview"
+[docsOnThisPage]
+other = "On this page"
+[docsPrevious]
+other = "Previous"
+[docsNext]
+other = "Next"
+[docsInThisSection]
+other = "In this section"
+[docsSuggestChange]
+other = "Suggest a change to this page"
+[docsBreadcrumb]
+other = "Breadcrumb"
+
+# --- who a page is written for (front matter: audience = "everyone" | "it")
+[audienceEveryone]
+other = "Plain language"
+[audienceEveryoneHint]
+other = "Written for everyone: no technical background needed."
+[audienceIt]
+other = "Technical"
+[audienceItHint]
+other = "Written for the people who install and run it."
+
+# --- home page (layouts/index.html)
+[homeProjectsEyebrow]
+other = "The projects"
+[homeAudiencesEyebrow]
+other = "Start here"
+[homeReadMore]
+other = "Learn more"
+[homeDocs]
+other = "Documentation"
+[homeSource]
+other = "Source code"
+
+# --- work in progress (layouts/partials/notice.html, status-badge.html, layouts/index.html)
+[wipNoticeLink]
+other = "What this means"
+[wipBadgeHint]
+other = "Not yet ready for client work: see what this means."
+
+# --- shortcodes

@@ -1,0 +1,8 @@
+{{- /* One tab of a tabs group: {{% tab tabName="Default" %}} markdown {{% /tab %}}. */ -}}
+{{- if not .Parent }}{{ errorf "tab: must be inside tabs (%s)" .Position }}{{ end -}}
+{{- .Parent.Store.Add "tabNames" (slice (.Get "tabName")) -}}
+<div class="dl-tabs__panel">
+
+{{ .Inner }}
+
+</div>

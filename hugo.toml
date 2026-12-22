@@ -1,0 +1,219 @@
+baseURL = "https://docketlab.github.io/"
+enableRobotsTXT = true
+title = "DocketLab"
+theme = "hugo-theme-popular"
+# The first lines above, and the tagline, brand colour and footer credit below, were written by the
+# Popular theme's setup wizard (themes/hugo-theme-popular/scripts/setup.py; answers in
+# .popular-setup.json, decisions in DECISIONS.md). Re-run the wizard to change those answers; the
+# rest of this file is DocketLab's own.
+#
+#   hugo server            # preview at http://localhost:1313/
+#   hugo --minify          # build into public/
+#   python3 tools/check-links.py public   # every internal link and anchor resolves
+
+# Events use real future dates; without this Hugo drops upcoming events.
+buildFuture = true
+enableGitInfo = false
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[module.hugoVersion]
+  extended = false
+  min = "0.146.0"
+
+# ------------------------------------------------------------------ menus
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 10
+[[menu.main]]
+  name = "Projects"
+  url = "/projects/"
+  weight = 20
+[[menu.main]]
+  name = "All projects"
+  parent = "Projects"
+  url = "/projects/"
+  weight = 5
+[[menu.main]]
+  name = "Anteria: prior-art research"
+  parent = "Projects"
+  url = "/anteria/"
+  weight = 10
+[[menu.main]]
+  name = "Hermes setup: private AI agents"
+  parent = "Projects"
+  url = "/hermes/"
+  weight = 20
+[[menu.main]]
+  name = "Rules language: deadline rules"
+  parent = "Projects"
+  url = "/rules-language/"
+  weight = 40
+[[menu.main]]
+  name = "For attorneys"
+  url = "/attorneys/"
+  weight = 30
+[[menu.main]]
+  name = "For IT teams"
+  url = "/it/"
+  weight = 40
+[[menu.main]]
+  name = "News"
+  url = "/blog/"
+  weight = 50
+[[menu.main]]
+  name = "Community"
+  url = "/contribute/"
+  weight = 60
+[[menu.main]]
+  name = "Contribute"
+  parent = "Community"
+  url = "/contribute/"
+  weight = 10
+[[menu.main]]
+  name = "Discussions"
+  parent = "Community"
+  url = "https://github.com/orgs/DocketLab/discussions"
+  weight = 15
+[[menu.main]]
+  name = "Events"
+  parent = "Community"
+  url = "/events/"
+  weight = 20
+[[menu.main]]
+  name = "Talks"
+  parent = "Community"
+  url = "/talks/"
+  weight = 30
+[[menu.main]]
+  name = "Maintainers"
+  parent = "Community"
+  url = "/organizers/"
+  weight = 40
+[[menu.main]]
+  name = "Code of conduct"
+  parent = "Community"
+  url = "/code-of-conduct/"
+  weight = 50
+
+# ------------------------------------------------------------------ params
+[params]
+  tagline = "Your tools. Your files. Your practice."
+  description = "DocketLab builds tools for patent attorneys that the practice owns and runs itself: prior-art research for AI assistants (Anteria), soon a private team of AI agents on your own servers (Hermes setup) and a language for writing patent deadline rules."
+  brandName = "DocketLab"
+  # The DocketLab logo (GitHub organisation avatar): its "d" mark beside the name in the header and footer, and as the
+  # favicon; the whole logo, with its wordmark, as the image of links shared on social sites.
+  logo = "images/docketlab/mark.png"
+  ogImage = "images/docketlab/logo.jpg"
+  # "Suggest a change" links on the documentation pages.
+  siteRepo = "https://github.com/DocketLab/DocketLab.github.io"
+
+  # Work in progress, said on every page: a banner above the header (layouts/partials/notice.html), a badge on the
+  # home page, the project cards and every documentation page. Remove when the projects are ready for client work.
+  [params.notice]
+    text = "**Work in progress.** DocketLab's projects are early versions, still changing and not yet tested in long-term use. Try them on test data, not on client matters."
+    url  = "/about/#project-status"
+
+  [params.brand]
+    primary       = "#1e3a8a"
+    primaryHover  = "#1e40af"
+    primaryActive = "#172554"
+    accent        = "#3b82f6"
+    surfaceWash     = "#e6ecf7"
+    surfaceWashSoft = "#f3f6fb"
+    # A sober sans-serif for headings too: the theme's display face is playful.
+    fontDisplay   = "Inter, system-ui, sans-serif"
+
+  # The forum: GitHub Discussions of the organization. The theme shows it in the footer and
+  # on the empty events page (the wizard's "chat" question, set here by hand: see DECISIONS.md).
+  [params.community.chat]
+    url   = "https://github.com/orgs/DocketLab/discussions"
+    label = "Join the discussions"
+
+  [params.cta]
+    label = "GitHub"
+    url   = "https://github.com/DocketLab"
+    icon  = "fa-brands fa-github"
+
+  [params.sections]
+    team = "organizers"
+
+  [[params.social]]
+    label = "GitHub"
+    icon  = "fa-brands fa-github"
+    url   = "https://github.com/DocketLab"
+  [[params.social]]
+    label = "News feed (RSS)"
+    icon  = "fa-solid fa-rss"
+    url   = "/blog/index.xml"
+
+  [params.footer]
+    tagline = "Your tools. Your files. Your practice."
+    [params.footer.credit]
+      label = "Popular. A Hugo theme by Mariatta."
+      url   = "https://popular.mariatta.ca/"
+    [[params.footer.columns]]
+      title = "Projects"
+      [[params.footer.columns.links]]
+        label = "Anteria"
+        url = "/anteria/"
+      [[params.footer.columns.links]]
+        label = "Hermes setup"
+        url = "/hermes/"
+      [[params.footer.columns.links]]
+        label = "Rules language"
+        url = "/rules-language/"
+      [[params.footer.columns.links]]
+        label = "Which one do I need?"
+        url = "/projects/"
+    [[params.footer.columns]]
+      title = "Learn"
+      [[params.footer.columns.links]]
+        label = "Why DocketLab"
+        url = "/about/"
+      [[params.footer.columns.links]]
+        label = "For patent attorneys"
+        url = "/attorneys/"
+      [[params.footer.columns.links]]
+        label = "For IT teams"
+        url = "/it/"
+      [[params.footer.columns.links]]
+        label = "Glossary"
+        url = "/glossary/"
+    [[params.footer.columns]]
+      title = "Community"
+      [[params.footer.columns.links]]
+        label = "News"
+        url = "/blog/"
+      [[params.footer.columns.links]]
+        label = "Discussions"
+        url = "https://github.com/orgs/DocketLab/discussions"
+      [[params.footer.columns.links]]
+        label = "Contribute"
+        url = "/contribute/"
+      [[params.footer.columns.links]]
+        label = "Maintainers"
+        url = "/organizers/"
+      [[params.footer.columns.links]]
+        label = "Code of conduct"
+        url = "/code-of-conduct/"
+
+[mediaTypes."text/calendar"]
+  suffixes = ["ics"]
+
+[outputFormats.Calendar]
+  mediaType = "text/calendar"
+  baseName = "calendar"
+  isPlainText = true
+  noUgly = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
