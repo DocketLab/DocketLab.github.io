@@ -3,7 +3,7 @@ title: Anteria
 navTitle: Anteria
 description: "Prior-art research for your AI assistant, with the keys kept on your server. A self-hosted MCP server for patents, papers and the web."
 audience: everyone
-status: "Early version (0.1.0)"
+status: "Early version (0.1.0-alpha.1)"
 cascade:
   type: docs
   audience: it
@@ -56,7 +56,7 @@ Anteria controls what reaches the *search sources*. The conversation itself, inc
 - **An AI assistant that speaks MCP**, the open standard Anteria uses to plug into assistants, and that can be given an access key in its settings: for example Claude Code or Mistral Vibe. Anteria does not offer the "sign in with..." (OAuth) connection that some assistants' web versions require.
 
 {{% callout tone="info" %}}
-Anteria is an **early version** (0.1.0). The name comes from the French *antériorité*, prior art.
+Anteria is an **early version** (0.1.0-alpha.1). The name comes from the French *antériorité*, prior art.
 {{% /callout %}}
 
 ## For the IT team
