@@ -81,6 +81,9 @@ service's user with the server's settings, `--env FILE`, and give absolute paths
 | `init --username NAME --password-file F` | Creates the first admin and, if no master key is given, the key file |
 | `source set SOURCE --secret-file F` | Stores a source's key, encrypted: `ops` (consumer key on line 1, secret on line 2), `uspto`, `brave`, `openalex`, `core` |
 | `source list` | Which sources have a key, never the keys |
+| `tool list` | Every tool, the services it uses, whether it is on for the server |
+| `service list` | Every service: its ID, its name for `source set`, whether it needs a key and has one, whether it is trusted |
+| `account list`, `account show NAME` | Accounts with their rules, and their tokens with theirs; never a key, only its first characters |
 | `account ensure NAME [rules]` | Creates an ordinary account without a password; `--update` changes an existing one |
 | `token new-key` | Prints a new random token key |
 | `token ensure --account NAME --name TOKEN --key-file F [rules]` | Creates a token with that key; only its hash is stored. `--replace` changes the key of an existing token, `--update` its rules |
