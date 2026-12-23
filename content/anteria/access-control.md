@@ -84,7 +84,7 @@ they call are marked trusted, and by whether they send content queries.
 | Limit | Meaning |
 |---|---|
 | Calls per minute | A call over it waits up to 30 s (65 s when streamed) for its turn, and is refused only if the wait would be longer |
-| Calls per day | Resets at 00:00 UTC |
+| Calls per day | Resets at 00:00 UTC. A call that sends several requests to OPS counts as that many |
 | Data per day (MB) | The OPS data the calls received today |
 | Largest response | The most a call may ask for with `max_chars`; never above the server's ceiling |
 
@@ -108,6 +108,13 @@ invalid arguments, or was cancelled by its client while it ran), `denied` (tool 
 the daily limits. They are checked when a call starts, counting the calls still running; the data
 per day is known only when a call ends, so the call that crosses it is answered in full and the next
 is refused.
+
+A call counts as one, or as many as the requests it sends to OPS: a batch of `numbers` (`family`,
+`legal`) or `symbols` (`cpc_retrieve`), `citations` in both directions, `applicant_variants` with
+`count`, or `published_fulltext` with `from_family`. A search answered from the cache, or a number
+whose family was already fetched, sends none and adds nothing. When the day's calls run out during a
+call, it stops: a batch returns what it has, with the rest in `not_tried`. Several calls running at
+the same time can together go slightly over the limit.
 
 Each search a `portfolio_stats` job sends counts as a call, with its data, for the account and the
 token that started it, on top of the call that started it. The log shows them as one entry per day,

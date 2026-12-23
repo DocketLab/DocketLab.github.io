@@ -34,5 +34,5 @@ missing or mistyped header.
 
 **Logged outcomes**: `ok`, `error` (reached OPS, invalid arguments, or cancelled by the client while
 it ran), `denied` (tool not granted), `limited`. Only `ok` and `error` count toward the calls per
-day. `job` is what a portfolio job sent (each search counts as a call, with its data), or a call that
+day, once for each request sent to OPS and at least once. `job` is what a portfolio job sent (each search counts as a call, with its data), or a call that
 only waited for a job, which counts as none.
