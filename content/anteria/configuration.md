@@ -79,10 +79,10 @@ service's user with the server's settings, `--env FILE`, and give absolute paths
 | Command | What it does |
 |---|---|
 | `init --username NAME --password-file F` | Creates the first admin and, if no master key is given, the key file |
-| `source set SOURCE --secret-file F` | Stores a source's key, encrypted: `ops` (consumer key on line 1, secret on line 2), `uspto`, `brave`, `openalex`, `core` |
+| `source set SOURCE --secret-file F` | Stores a source's key, encrypted: `epo_ops` (consumer key on line 1, secret on line 2), `uspto`, `brave`, `openalex`, `core` |
 | `source list` | Which sources have a key, never the keys |
 | `tool list` | Every tool, the services it uses, whether it is on for the server |
-| `service list` | Every service: its ID, its name for `source set`, whether it needs a key and has one, whether it is trusted |
+| `service list` | Every service: its ID, whether it needs a key and has one, whether it is trusted |
 | `account list`, `account show NAME` | Accounts with their rules, and their tokens with theirs; never a key, only its first characters |
 | `account ensure NAME [rules]` | Creates an ordinary account without a password; `--update` changes an existing one |
 | `token new-key` | Prints a new random token key |
@@ -110,8 +110,7 @@ The rules of accounts and tokens:
 A new account or token has no limit unless one is given. A rule left out is not touched, and
 changing one of an existing account or token needs `--update`. The rules are checked as the web forms
 check them: a token stays within its account, and a tool or service asked for by name that could not
-work is refused. Tools that cannot work with the services chosen are left out otherwise. Note that the
-source `ops` of `source set` is the service `epo_ops` here.
+work is refused. Tools that cannot work with the services chosen are left out otherwise.
 
 New accounts and tokens work at once. Restart the server after `init`, `source set` and `cpc load`
 (their answer says `restart_needed`). `source set` does not test the key with the source, and needs
