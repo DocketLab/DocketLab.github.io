@@ -32,5 +32,7 @@ weight: 11
 Some clients start an OAuth sign-in on any 401 and report that authorization failed: the cause is a
 missing or mistyped header.
 
-**Logged outcomes**: `ok`, `error` (reached OPS or invalid arguments), `denied` (tool not granted),
-`limited`. Only `ok` and `error` count toward daily limits.
+**Logged outcomes**: `ok`, `error` (reached OPS, invalid arguments, or cancelled by the client while
+it ran), `denied` (tool not granted), `limited`. Only `ok` and `error` count toward the calls per
+day. `job` is what a portfolio job sent (each search counts as a call, with its data), or a call that
+only waited for a job, which counts as none.

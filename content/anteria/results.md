@@ -53,7 +53,7 @@ gazette date and details, in date order. Each member with renewal or lapse event
 
 | Field | Meaning |
 |---|---|
-| `renewed_in` | Countries whose last such event is a fee paid |
+| `renewed_in` | Countries whose last such event is a fee paid, or a reinstatement after a lapse |
 | `lapsed_in` | Countries whose last such event is a lapse |
 | `by_event` | Each event once, with its countries, e.g. `{"lapsed 20241031: non-payment of due fees": ["BE", "CH", "FR"]}` |
 | `office_status` | The office's latest status event (EP STAA, US STCF/STCH/…) |
@@ -63,7 +63,8 @@ A granted EP patent's ~78 events (~26,000 characters) come down to a few lines.
 ## Expiry estimate
 
 Code: [`src/expiry.rs`](https://github.com/DocketLab/anteria/blob/main/src/expiry.rs). Computed locally per member:
-- 20 years from filing, or from the PCT filing date (priority of kind `W`);
+- 20 years from filing, or from the filing date of the PCT application it entered from (the latest
+  priority of kind `W`; an earlier one is a PCT whose priority was claimed);
 - a US application from its earliest US or PCT parent, followed through the family;
 - for US applications filed before 8 June 1995, the longer of 17 years from grant and 20 from filing;
 - lists countries that lapsed more than a month earlier, an office status ending the right early,
@@ -76,8 +77,8 @@ Code: [`src/family.rs`](https://github.com/DocketLab/anteria/blob/main/src/famil
 application, family id and claimed priorities; priority dates given once. Results are
 `{number, family_id, total, granted_as, summary, priorities, members}` (`legal`:
 `{number, family_id, members}`).
-- `summary`: members per country and kind; `granted_in` (B kind, or C in Germany — not whether still
-  in force); `utility_models_in` (U or Y kinds).
+- `summary`: members per country and kind; `granted_in` (B kinds, C kinds except WO and US, and US
+  kind A, the US grants until 2001; not whether still in force); `utility_models_in` (U or Y kinds).
 - `granted_as`: the granted publications of the number's own application (e.g. `EP.3346425.B1` for
   `EP3346425A1`).
 - A 42-member family goes from ~35,000 to ~10,000 characters.

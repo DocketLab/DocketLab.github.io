@@ -17,7 +17,9 @@ Each layer can only narrow the one before it.
 An admin creates an account on the **Accounts** page and sets its **ceiling**: the tools and the
 outside services its tokens may use, and its limits. Saving gives a **one-time setup link**, valid
 7 days: the person opens it, chooses their password and lands on their tokens. The admin never
-knows the password; **New setup link** on the account's page replaces a lost one.
+knows the password; **New setup link** on the account's page replaces a lost one (it asks for the admin's own password, as
+do turning two-factor sign-in off and making an account an admin). A setup link
+replaces the password only: an account with two-factor sign-in still gives its code.
 
 - **Two-factor sign-in** (an authenticator app) is optional; an admin can **require** it for an
   account. Until it is set up, that account reaches only its Account page and its keys are refused.
@@ -101,9 +103,19 @@ metered.
 
 ## What is logged
 
-Every call is logged with its account, its token and its outcome: `ok`, `error` (reached OPS or had
-invalid arguments), `denied` (tool not allowed) or `limited`. Only `ok` and `error` count toward
+Every call is logged with its account, its token and its outcome: `ok`, `error` (reached OPS, had
+invalid arguments, or was cancelled by its client while it ran), `denied` (tool not allowed) or `limited`. Only `ok` and `error` count toward
 the daily limits. They are checked when a call starts, counting the calls still running; the data
 per day is known only when a call ends, so the call that crosses it is answered in full and the next
-is refused. The **Activity** page shows the latest calls and an audit log of every admin and account
+is refused.
+
+Each search a `portfolio_stats` job sends counts as a call, with its data, for the account and the
+token that started it, on top of the call that started it. The log shows them as one entry per day,
+`job`, updated while the job runs. Before reading, a job is refused if it needs more searches than
+the day's calls leave; it stops, keeping what it has read, when a daily limit is reached or when its
+account or token is disabled. Its searches do not use up the calls per minute. Calls that only wait
+for a job are logged as `job` too, but count as none, so a job's result can be fetched even when a
+daily limit is reached.
+
+The **Activity** page shows the latest calls and an audit log of every admin and account
 action (sign-ins, accounts, tokens, permission and limit changes as before → after).

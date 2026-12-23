@@ -43,8 +43,8 @@ and lists the applicant names seen, with counts and ready CQL clauses.
 tokens saved them) and reruns them in the background, weekly by default or daily, with the
 account's tools.
 
-- A **query watch** searches the publications since two weeks before its last run and reports those not seen in
-  the last 90 days.
+- A **query watch** searches the publications since two weeks before its last run without an error
+  and reports those not seen in the last 90 days, so a failed or skipped run loses nothing.
 - A **numbers watch** (up to 100 numbers) reports new legal events, new publications under the
   number, a new office status, newly lapsed countries and changes of the expiry estimate.
 
@@ -62,6 +62,8 @@ changes, and can run one at once or delete it.
 - A call returns after up to 25 s (55 s when streamed) with `{job, status: "running", progress}`.
 - Call again with `job` until the result is there, or with `cancel` to stop and get what it has.
 - A job waits out pacing and OPS suspensions, and stops if OPS rejects the quota.
+- Each search counts as a call toward the daily limits of the account and token; waiting for the job
+  does not. A job is refused if the day's calls cannot cover it, and stops when a limit is reached.
 - Jobs are kept in memory for an hour after they end, visible only to their account.
 - One job per account, at most four on the server.
 
@@ -74,7 +76,7 @@ Saved CQL queries and number lists, rerun in the background ([`src/watch.rs`](ht
 | | Query watch | Numbers watch |
 |---|---|---|
 | Holds | A CQL query | Up to 100 numbers |
-| Each run | Searches `(<query>) and pd>=<14 days before last run>` (30 days the first time), at most 5 pages of 100 | One inpadoc request per number |
+| Each run | Searches `(<query>) and pd>=<14 days before the last run without an error>` (30 days the first time), at most 5 pages of 100 | One inpadoc request per number |
 | Reports | Publications not seen in the last 90 days | New legal events, new publications, new office status, newly lapsed countries, changed `expiry_estimate` |
 
 - At most 10 watches per account, shared by its tokens; weekly by default, or daily.

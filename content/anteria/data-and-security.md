@@ -78,12 +78,20 @@ authenticator app) can be turned on in the wizard or under **Account**; its secr
 the master key.
 
 Failed sign-ins, wrong passwords and wrong codes together, are counted per account name and per
-client address, never for the whole server, so nobody can lock other accounts out by failing on
-purpose. After five failures for one account name (from any address), or twenty from one address
+client address, never for the whole server. After five failures for one account name (from any address), or twenty from one address
 (at any accounts), those sign-ins are refused for 1 s, doubling with each further failure up to
-5 minutes. A success clears the account's count, and a count with no failure for an hour is
+5 minutes. A sign-in counts as failed until its password is checked, so guesses sent at once are
+slowed too. A success clears the account's count, and a count with no failure for an hour is
 forgotten. Behind a reverse proxy, set `ANTERIA_TRUST_PROXY=true` so that the client address is
 read from `X-Forwarded-For`. At most two password checks run at once. A restart clears the counts.
+
+A browser that has signed in to an account is remembered for 180 days by a sealed cookie, and its
+failures are counted apart from everyone else's. Someone who knows an account's name and keeps
+failing under it can therefore delay a sign-in from a new browser, but not from one its owner
+already uses. The cookie replaces neither the password nor the two-factor code.
+
+An open admin session is not enough to take over an account: making a setup link, turning an
+account's two-factor sign-in off and giving admin rights ask for the admin's own password again.
 
 {{% callout tone="warn" %}}
 Locked out? Set `ANTERIA_ADMIN_PASSWORD` (and optionally `ANTERIA_ADMIN_USER`) and restart: it
@@ -91,7 +99,8 @@ replaces the stored password and turns two-factor sign-in off. Every admin page 
 while it is set; remove it once you are back in.
 {{% /callout %}}
 
-Token keys are stored as SHA-256 hashes and shown once; passwords as Argon2id hashes, two-factor
+The database file is created readable by its owner only (mode 0600), and so are backups made with
+`anteria-server admin backup`. Token keys are stored as SHA-256 hashes and shown once; passwords as Argon2id hashes, two-factor
 secrets sealed with the master key, setup links as SHA-256 hashes. Admin forms carry a CSRF token, and the
 session cookie is marked `Secure` when `ANTERIA_COOKIE_SECURE=true`, which also sends
 `Strict-Transport-Security`. Every page carries a Content-Security-Policy that runs only the

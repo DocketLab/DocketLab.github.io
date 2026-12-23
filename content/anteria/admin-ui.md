@@ -45,8 +45,9 @@ to its own calls. The page refreshes itself every 5 seconds; **Refresh** updates
 ## Accounts
 
 Create, edit, enable or disable, delete. Creating an account gives a one-time setup link to pass
-on; **New setup link** replaces a lost one, and **Turn two-factor off** helps with a lost
-authenticator. An account's page shows calls and data today against its limits, calls per day, the
+on. On the account's page, under **Lost password or authenticator**, **New setup link** replaces a
+lost one and **Turn two-factor off** helps with a lost authenticator. Both ask for the admin's own
+password, as does making an account an admin. An account's page shows calls and data today against its limits, calls per day, the
 tools used, its tokens (each can be revoked), and the form with its role (admin), whether
 two-factor sign-in is required, and its ceiling: the tools (each labelled with what it sends), the
 outside services and the limits. See [Access control](../access-control).
