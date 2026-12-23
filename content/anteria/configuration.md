@@ -81,9 +81,9 @@ service's user with the server's settings, `--env FILE`, and give absolute paths
 | `init --username NAME --password-file F` | Creates the first admin and, if no master key is given, the key file |
 | `source set SOURCE --secret-file F` | Stores a source's key, encrypted: `ops` (consumer key on line 1, secret on line 2), `uspto`, `brave`, `openalex`, `core` |
 | `source list` | Which sources have a key, never the keys |
-| `account ensure NAME [--tools a,b] [--services a,b]` | Creates an ordinary account without a password; `--update` changes an existing one |
+| `account ensure NAME [rules]` | Creates an ordinary account without a password; `--update` changes an existing one |
 | `token new-key` | Prints a new random token key |
-| `token ensure --account NAME --name TOKEN --key-file F` | Creates a token with that key; only its hash is stored. `--replace` changes the key of an existing token |
+| `token ensure --account NAME --name TOKEN --key-file F [rules]` | Creates a token with that key; only its hash is stored. `--replace` changes the key of an existing token, `--update` its rules |
 | `cpc load --version 2026.08` or `--zip F` | Builds the CPC title index |
 | `backup DIR` | Copies the database while the server runs (not the key file) |
 | `status` | Whether an admin exists, which sources have keys, the CPC version, where the master key is |
@@ -91,6 +91,24 @@ service's user with the server's settings, `--env FILE`, and give absolute paths
 A file given as `-` is read from standard input, so secrets never appear on the command line. Each
 command can be repeated and says whether it changed anything, in one line of JSON; exit status 0
 (done or nothing to do), 1 (failed or refused), 2 (wrong usage). Nothing is deleted.
+
+The rules of accounts and tokens:
+
+| Rule option | Values | Meaning |
+|---|---|---|
+| `--tools a,b` | tool names, or `all` | The tools allowed |
+| `--services a,b` | `epo_ops`, `uspto`, `brave`, `openalex`, `arxiv`, `crossref`, `core`, `internet_archive`, `common_crawl`, `software_heritage`, or `all` | The outside services allowed |
+| `--trusted-only` | `true`, `false` | Only services marked as trusted |
+| `--rate-per-minute`, `--daily-requests` | a number, or `none` | Calls per minute and per day |
+| `--daily-mb` | MB, or `none` | Data per day |
+| `--max-chars` | characters, or `none` | Largest response |
+| `--expires` | `YYYY-MM-DD`, or `none` | Tokens only: the key is refused from that date (UTC) |
+
+A new account or token has no limit unless one is given. A rule left out is not touched, and
+changing one of an existing account or token needs `--update`. The rules are checked as the web forms
+check them: a token stays within its account, and a tool or service asked for by name that could not
+work is refused. Tools that cannot work with the services chosen are left out otherwise. Note that the
+source `ops` of `source set` is the service `epo_ops` here.
 
 New accounts and tokens work at once. Restart the server after `init`, `source set` and `cpc load`
 (their answer says `restart_needed`). `source set` does not test the key with the source, and needs
