@@ -41,7 +41,8 @@ file in the user's data folder, listens on `127.0.0.1:8737` and runs watches at 
   `X-Forwarded-For` (nginx: `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`) and
   the server cannot be reached around it. Behind nginx, streamed responses are sent with
   `X-Accel-Buffering: no`, so they are not buffered.
-- **Back up** the database and, separately, the master key (or remember its passphrase). The CPC title index can be rebuilt at
+- **Back up** the database (`anteria-server admin backup DIR`, safe while the server runs) and,
+  separately, the master key (or remember its passphrase). The CPC title index can be rebuilt at
   any time and needs no backup; so can the local arXiv copy, downloaded again in a few hours.
 - The MCP endpoint is Streamable HTTP; see [Protocol](../protocol).
 
@@ -69,6 +70,31 @@ file in the user's data folder, listens on `127.0.0.1:8737` and runs watches at 
 (built on Ubuntu 22.04 for an older glibc), Windows x86_64, and macOS (one binary for Apple silicon
 and Intel): `anteria-<system>` holds `anteria`, `anteria-server-<system>` holds `anteria-server`.
 They are not code-signed.
+
+### Admin commands
+
+`anteria-server admin` sets a server up without a browser, for scripts and playbooks. Run it as the
+service's user with the server's settings, `--env FILE`, and give absolute paths in them.
+
+| Command | What it does |
+|---|---|
+| `init --username NAME --password-file F` | Creates the first admin and, if no master key is given, the key file |
+| `source set SOURCE --secret-file F` | Stores a source's key, encrypted: `ops` (consumer key on line 1, secret on line 2), `uspto`, `brave`, `openalex`, `core` |
+| `source list` | Which sources have a key, never the keys |
+| `account ensure NAME [--tools a,b] [--services a,b]` | Creates an ordinary account without a password; `--update` changes an existing one |
+| `token new-key` | Prints a new random token key |
+| `token ensure --account NAME --name TOKEN --key-file F` | Creates a token with that key; only its hash is stored. `--replace` changes the key of an existing token |
+| `cpc load --version 2026.08` or `--zip F` | Builds the CPC title index |
+| `backup DIR` | Copies the database while the server runs (not the key file) |
+| `status` | Whether an admin exists, which sources have keys, the CPC version, where the master key is |
+
+A file given as `-` is read from standard input, so secrets never appear on the command line. Each
+command can be repeated and says whether it changed anything, in one line of JSON; exit status 0
+(done or nothing to do), 1 (failed or refused), 2 (wrong usage). Nothing is deleted.
+
+New accounts and tokens work at once. Restart the server after `init`, `source set` and `cpc load`
+(their answer says `restart_needed`). `source set` does not test the key with the source, and needs
+the master key from `ANTERIA_MASTER_KEY` or a key file, not only a passphrase.
 
 ### Sessions, data and debugging
 
